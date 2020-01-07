@@ -52,8 +52,16 @@ Outras alternativas que podem ser utilizadas são câmeras estereo. Estas câmer
 
 **TF do robô**
 
-O Espeleo possui atualmente um launch que começa a publicar dados de transformada sempre que o robô é inicializado. Este launch inicial considera apenas o sensor Ouster OS1 16. Caso for utilizar outro sensor, é mecessário adapatar sua transformada para o frame de referência do robô de acordo com a sua localização física.
+O Espeleo possui atualmente um launch que começa a publicar dados de transformada sempre que o robô é inicializado. Este launch inicial considera apenas o sensor Ouster OS1 16. Caso for utilizar outro sensor, é mecessário adapatar sua transformada para o frame de referência do robô de acordo com a sua localização física. As transformadas padrão podem ser vistas nas imagens abaixo:
+
+![image](https://user-images.githubusercontent.com/44469467/71896432-90760180-3132-11ea-8560-19e5ae274a08.png)
+![image](https://user-images.githubusercontent.com/44469467/71896471-a683c200-3132-11ea-9c11-37a6d94b0153.png)
+
 
 **Odometria**
 
-Atualmente é possível utilizar três formas para calcular a odometria do robô, sendo um modo através do método de Dead-Reckoning (Cálculo da odometria através da velocidade da rodas), 
+Atualmente é possível utilizar três formas para calcular a odometria do robô, sendo um modo através do método de Dead-Reckoning (Cálculo da odometria através da velocidade da rodas), implementado através de um script do pacote espeleo_locomotion. Este script utiliza de dados das velocidades das rodas e trata o robô como diferencial para estimar sua odometria. 
+
+Outra alternativa é o uso da câmera Intel RealSense Tracking T265. Esta câmera é utilizada para realizar a odometria através de dados visuais e IMU. A odometria visual também pode ser utilizada com o auxílio de uma câmera stereo e o pacote Viso2.
+
+
